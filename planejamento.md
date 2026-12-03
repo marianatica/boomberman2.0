@@ -35,7 +35,9 @@ Pronto quando a dupla conseguir executar a mesma base e houver uma divisão clar
 
 ## 2. Interface gráfica — 03 e 04/12
 
-- [ ] Criar a janela inicial com Jogar, Ranking e Sair.
+- [x] Criar a janela inicial com Jogar, Ranking e Sair.
+- [x] Abrir a janela pelo projeto e testar o fechamento pelo botão Sair.
+- [ ] Habilitar Jogar e Ranking ao integrar seus respectivos fluxos.
 - [ ] Criar a configuração de partida com nome, dificuldade e opção de carregar jogo salvo.
 - [ ] Desenhar o mapa com jogador, paredes, caixotes, inimigos, bombas, fogo, itens e saída.
 - [ ] Exibir vidas, capacidade de bombas, alcance e dicas restantes.
