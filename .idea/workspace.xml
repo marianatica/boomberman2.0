@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="571441df-a2e6-4a85-92bb-16f8c403b083" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/src/bomberman/PainelJogo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/AumentoAlcance.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/AumentoAlcance.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/AumentoBombas.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/AumentoBombas.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Bomba.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Bomba.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Bomberman.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Bomberman.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Caixote.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Caixote.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/ElementoLabirinto.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/ElementoLabirinto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Explosao.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Explosao.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/IDestrutivel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/IDestrutivel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Inimigo.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Inimigo.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/InimigoRastreador.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/InimigoRastreador.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/InimigoRegular.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/InimigoRegular.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/InimigoSabotador.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/InimigoSabotador.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Labirinto.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Labirinto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/LimiteDeBombasAtingidoException.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/LimiteDeBombasAtingidoException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/MovimentoInvalidoException.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/MovimentoInvalidoException.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Parede.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Parede.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Partida.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Partida.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Personagem.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Personagem.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PortaSaida.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PortaSaida.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PowerUp.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PowerUp.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/bomberman/Bomberman.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/bomberman/ElementoLabirinto.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Labirinto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Labirinto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Partida.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Partida.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="2.0602358303029888E-100" />
+      <entry key="MS500" value="1.1555384174803456E-20" />
+      <entry key="S2" value="1.0772323434336875E-5" />
+      <entry key="S5" value="0.01326979548166539" />
+      <entry key="S10" value="0.1946368542395177" />
+      <entry key="S30" value="1.8460804921885514" />
+      <entry key="S60" value="3.5358135770674393" />
+      <entry key="M2" value="4.955611495057955" />
+      <entry key="M5" value="6.091236583093518" />
+      <entry key="M10" value="6.528864946815195" />
+      <entry key="M15" value="6.682059390582063" />
+      <entry key="M30" value="6.839071453794087" />
+      <entry key="H1" value="6.919039885985504" />
+      <entry key="H2" value="6.959395188680434" />
+      <entry key="H4" value="6.97966630593238" />
+      <entry key="D1" value="6.996606696876731" />
+      <entry key="W1" value="6.999515135668632" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0" />
+      <entry key="M2" value="1.0" />
+      <entry key="M5" value="1.0" />
+      <entry key="M10" value="1.0" />
+      <entry key="M15" value="1.0" />
+      <entry key="M30" value="1.0" />
+      <entry key="H1" value="1.0" />
+      <entry key="H2" value="1.0" />
+      <entry key="H4" value="1.0" />
+      <entry key="D1" value="1.0" />
+      <entry key="W1" value="1.0" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.6560475022262455E-10" />
+      <entry key="MS500" value="0.012157580883678415" />
+      <entry key="S2" value="0.3320570381139729" />
+      <entry key="S5" value="0.6488323998422305" />
+      <entry key="S10" value="0.9411218098315207" />
+      <entry key="S30" value="2.6459113811155084" />
+      <entry key="S60" value="4.389246516670519" />
+      <entry key="M2" value="5.864412768291954" />
+      <entry key="M5" value="7.049275567582152" />
+      <entry key="M10" value="7.506850680749677" />
+      <entry key="M15" value="7.6671436754972415" />
+      <entry key="M30" value="7.831491278582619" />
+      <entry key="H1" value="7.915218731810183" />
+      <entry key="H2" value="7.957476783233257" />
+      <entry key="H4" value="7.978705138352234" />
+      <entry key="D1" value="7.9964462287216564" />
+      <entry key="W1" value="7.999492204938444" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 7
+}</component>
+  <component name="ProjectId" id="3MFoLfAsRZb2BXrzX6ljRYyMrLo" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Application.Bomberman.executor": "Run",
+    "Application.TelaInicial.executor": "Run",
+    "Application.TestePainel.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "git-widget-placeholder": "main",
+    "kotlin-language-version-configured": "true",
+    "last_opened_file_path": "C:/projeto/boomberman2.0",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "project.structure.last.edited": "Modules",
+    "project.structure.proportion": "0.15",
+    "project.structure.side.proportion": "0.2",
+    "settings.editor.selected.configurable": "preferences.lookFeel"
+  }
+}]]></component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="571441df-a2e6-4a85-92bb-16f8c403b083" name="Changes" comment="" />
+      <created>1794955623706</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1794955623706</updated>
+    </task>
+    <servers />
+  </component>
+  <component name="TypeScriptGeneratedFilesManager">
+    <option name="version" value="3" />
+  </component>
+</project>
