@@ -332,4 +332,54 @@ public class Labirinto implements Serializable {
     public Personagem getPersonagem() {
         return personagem;
     }
+    public synchronized char[][] criarMapaVisual(boolean debug) {
+
+        char[][] mapaVisual = new char[matriz.length][matriz[0].length];
+
+        for (int x = 0; x < matriz.length; x++) {
+
+            for (int y = 0; y < matriz[x].length; y++) {
+
+                Inimigo inimigo = inimigoEm(x, y);
+                Bomba bomba = bombaEm(x, y);
+
+                if (fogo[x][y]) {
+                    mapaVisual[x][y] = '+';
+
+                } else if (personagem.getX() == x
+                        && personagem.getY() == y) {
+
+                    mapaVisual[x][y] = 'P';
+
+                } else if (bomba != null) {
+
+                    mapaVisual[x][y] = bomba.getSimbolo();
+
+                } else if (inimigo != null) {
+
+                    mapaVisual[x][y] = inimigo.getSimbolo();
+
+                } else {
+
+                    ElementoLabirinto elemento = matriz[x][y];
+
+                    if (debug && elemento instanceof Caixote) {
+
+                        ElementoLabirinto conteudo =
+                                ((Caixote) elemento).revelarConteudo();
+
+                        if (conteudo != null) {
+                            elemento = conteudo;
+                        }
+                    }
+
+                    mapaVisual[x][y] = elemento == null
+                            ? '.'
+                            : elemento.getSimbolo();
+                }
+            }
+        }
+
+        return mapaVisual;
+    }
 }
