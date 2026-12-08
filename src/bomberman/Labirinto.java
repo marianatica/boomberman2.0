@@ -20,6 +20,8 @@ public class Labirinto implements Serializable {
 
     private final ElementoLabirinto[][] matriz;
     private final boolean[][] fogo;
+    private long[][] fogoAteMs;
+    private long tempoAtualMs;
     private final List<Bomba> bombas = new ArrayList<>();
     private final Random random;
     private int turno;
@@ -31,6 +33,7 @@ public class Labirinto implements Serializable {
         int tamanho = mapa.length;
         matriz = new ElementoLabirinto[tamanho][tamanho];
         fogo = new boolean[tamanho][tamanho];
+        fogoAteMs = new long[tamanho][tamanho];
         random = new Random(semente);
         List<int[]> livres = new ArrayList<>();
         Personagem jogador = null;
@@ -239,6 +242,8 @@ public class Labirinto implements Serializable {
             return false;
         }
         fogo[x][y] = true;
+        prepararFogo();
+        fogoAteMs[x][y] = tempoAtualMs + 650;
 
         if (matriz[x][y] instanceof Caixote) {
             Caixote caixote = (Caixote) matriz[x][y];
@@ -388,14 +393,18 @@ public class Labirinto implements Serializable {
         }
 
         inimigo.mover(personagem, this);
+        if (fogo[inimigo.getX()][inimigo.getY()]) {
+            inimigo.receberExplosao();
+            inimigo.parar();
+        }
 
-        if (inimigo.getX() == personagem.getX()
+        if (inimigo.isVivo() && inimigo.getX() == personagem.getX()
                 && inimigo.getY() == personagem.getY()) {
             causarDanoAoJogador();
         }
     }
     public List<Inimigo> getInimigos() {
-        return inimigos;
+        return new ArrayList<>(inimigos);
     }
     public synchronized void movimentarJogador(char direcao)
             throws MovimentoInvalidoException {
@@ -415,5 +424,92 @@ public class Labirinto implements Serializable {
             }
     public synchronized boolean isJogadorAtingido(){
         return jogadorAtingido;
+    }
+
+    private void prepararFogo() {
+        if (fogoAteMs == null) {
+            fogoAteMs = new long[matriz.length][matriz.length];
+        }
+    }
+
+    public void executarAcao(char acao, long agoraMs) {
+        tempoAtualMs = agoraMs;
+        if (jogadorAtingido) {
+            return;
+        }
+        if (acao == 'B') {
+            plantarBomba().iniciarTempo(agoraMs);
+        } else if (acao == 'W' || acao == 'A' || acao == 'S' || acao == 'D') {
+            movimentarJogador(acao);
+        } else {
+            throw new IllegalArgumentException("Comando inválido.");
+        }
+        verificarCelulaJogador();
+    }
+
+    private void verificarCelulaJogador() {
+        int x = personagem.getX();
+        int y = personagem.getY();
+        Bomba bomba = bombaEm(x, y);
+        if (bomba != null && bomba.isArmadilha()) {
+            detonar(bomba);
+        }
+        if (fogo[x][y] || inimigoEm(x, y) != null) {
+            causarDanoAoJogador();
+        }
+        if (!jogadorAtingido && matriz[x][y] instanceof PowerUp) {
+            ((PowerUp) matriz[x][y]).aplicar(personagem);
+            matriz[x][y] = null;
+        }
+    }
+
+    public void prepararRelogios(long agoraMs) {
+        tempoAtualMs = agoraMs;
+        for (Bomba bomba : bombas) {
+            bomba.iniciarTempo(agoraMs);
+        }
+        for (Inimigo inimigo : inimigos) {
+            inimigo.prepararTempo(agoraMs);
+        }
+    }
+
+    public void atualizarBombas(long agoraMs) {
+        tempoAtualMs = agoraMs;
+        prepararFogo();
+        for (int x = 0; x < matriz.length; x++) {
+            for (int y = 0; y < matriz.length; y++) {
+                if (fogo[x][y] && agoraMs >= fogoAteMs[x][y]) {
+                    fogo[x][y] = false;
+                }
+            }
+        }
+        for (Bomba bomba : new ArrayList<>(bombas)) {
+            if (bombas.contains(bomba) && bomba.atualizarTempo(agoraMs)) {
+                detonar(bomba);
+            }
+        }
+        for (int i = inimigos.size() - 1; i >= 0; i--) {
+            if (!inimigos.get(i).isVivo()) {
+                inimigos.get(i).parar();
+                inimigos.remove(i);
+            }
+        }
+        verificarCelulaJogador();
+    }
+
+    public boolean temPowerUpPerto(int linha, int coluna, int distancia) {
+        if (!dentroDoMapa(linha, coluna)) {
+            throw new IllegalArgumentException("A posição deve estar dentro do mapa.");
+        }
+        for (int x = 0; x < matriz.length; x++) {
+            for (int y = 0; y < matriz.length; y++) {
+                if (Math.abs(x - linha) + Math.abs(y - coluna) <= distancia
+                        && matriz[x][y] instanceof Caixote
+                        && ((Caixote) matriz[x][y]).revelarConteudo() instanceof PowerUp) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }

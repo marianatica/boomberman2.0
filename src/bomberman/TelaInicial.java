@@ -44,8 +44,11 @@ public class TelaInicial extends javax.swing.JFrame {
             }
         });
         botaoRanking.setText("Ranking");
-        botaoRanking.setEnabled(false);
-        botaoRanking.setToolTipText("O ranking será implementado em uma próxima etapa.");
+        botaoRanking.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                botaoRankingActionPerformed(evt);
+            }
+        });
         botaoSair.setText("Sair");
         botaoSair.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -84,6 +87,15 @@ public class TelaInicial extends javax.swing.JFrame {
     private void botaoJogarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoJogarActionPerformed
         new TelaConfiguracao(this).setVisible(true);
     }//GEN-LAST:event_botaoJogarActionPerformed
+
+    private void botaoRankingActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoRankingActionPerformed
+        try {
+            new TelaRanking(this).setVisible(true);
+        } catch (java.io.IOException e) {
+            javax.swing.JOptionPane.showMessageDialog(this, "Não foi possível ler o ranking.\n" + e.getMessage(),
+                    "Erro no ranking", javax.swing.JOptionPane.ERROR_MESSAGE);
+        }
+    }//GEN-LAST:event_botaoRankingActionPerformed
 
     private void botaoSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSairActionPerformed
         dispose();

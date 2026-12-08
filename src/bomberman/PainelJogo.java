@@ -22,7 +22,7 @@ public class PainelJogo extends JPanel {
 
     public PainelJogo(Partida partida) {
         this.partida = partida;
-        char[][] mapa = partida.getLabirinto().criarMapaVisual(partida.isDebug());
+        char[][] mapa = partida.criarMapaVisual();
         setPreferredSize(new Dimension(mapa[0].length * TAMANHO_TILE,
                 mapa.length * TAMANHO_TILE));
         setBackground(Color.BLACK);
@@ -40,7 +40,7 @@ public class PainelJogo extends JPanel {
         super.paintComponent(g);
         Graphics2D desenho = (Graphics2D) g.create();
         try {
-            char[][] mapa = partida.getLabirinto().criarMapaVisual(partida.isDebug());
+            char[][] mapa = partida.criarMapaVisual();
             for (int linha = 0; linha < mapa.length; linha++) {
                 for (int coluna = 0; coluna < mapa[linha].length; coluna++) {
                     desenharTile(desenho, mapa[linha][coluna],

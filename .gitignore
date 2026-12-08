@@ -3,3 +3,9 @@
 /partida-bomberman.dat
 /partida-bomberman.dat.bak
 /bomberman-*.tmp
+/dist/
+
+/ranking-bomberman.dat
+/ranking-bomberman.dat.bak
+/ranking-*.tmp
+/nbproject/private/

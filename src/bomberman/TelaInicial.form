@@ -72,9 +72,10 @@
     <Component class="javax.swing.JButton" name="botaoRanking">
       <Properties>
         <Property name="text" type="java.lang.String" value="Ranking" />
-        <Property name="enabled" type="boolean" value="false" />
-        <Property name="toolTipText" type="java.lang.String" value="O ranking será implementado em uma próxima etapa." />
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="botaoRankingActionPerformed" />
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="botaoSair">
       <Properties>

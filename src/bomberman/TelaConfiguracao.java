@@ -65,7 +65,7 @@ public class TelaConfiguracao extends JDialog {
         try {
             Partida partida = new Partida(nomeJogador, dificuldade.getSelectedIndex() == 1,
                     new Random().nextLong(), Labirinto.lerMapa());
-            abrirPartida(partida);
+            abrirPartida(partida, false);
         } catch (IOException | IllegalArgumentException | IllegalStateException e) {
             mostrarErro(e);
         }
@@ -83,7 +83,7 @@ public class TelaConfiguracao extends JDialog {
                 }
                 partida = Partida.carregarFormatoAnterior(antigo);
             }
-            abrirPartida(partida);
+            abrirPartida(partida, true);
         } catch (FileNotFoundException e) {
             JOptionPane.showMessageDialog(this, "Nenhuma partida salva encontrada.",
                     "Carregar jogo", JOptionPane.INFORMATION_MESSAGE);
@@ -92,11 +92,11 @@ public class TelaConfiguracao extends JDialog {
         }
     }
 
-    private void abrirPartida(Partida partida) {
-        TelaJogo jogo = new TelaJogo(inicio, partida);
-        jogo.setVisible(true);
-        inicio.setVisible(false);
+    private void abrirPartida(Partida partida, boolean carregada) {
+        TelaJogo jogo = new TelaJogo(inicio, partida, carregada);
         dispose();
+        inicio.setVisible(false);
+        jogo.setVisible(true);
     }
 
     private void mostrarErro(Exception erro) {

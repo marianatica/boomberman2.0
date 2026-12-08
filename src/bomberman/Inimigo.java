@@ -12,9 +12,11 @@ public abstract class Inimigo extends ElementoLabirinto implements IDestrutivel,
     private volatile boolean vivo = true;
 
     private static final int INTERVALO_MOVIMENTO_MS = 500;
-    private transient boolean executando = false;
-    private transient Thread thread;
+    private transient volatile boolean executando;
+    private transient volatile Thread thread;
+    private transient Partida partida;
     private transient Labirinto labirinto;
+    private long proximoMovimentoMs;
 
     protected Inimigo(int intervalo, int x, int y, char simbolo) {
         super(x, y, simbolo);
@@ -50,39 +52,54 @@ public abstract class Inimigo extends ElementoLabirinto implements IDestrutivel,
         return vivo;
     }
 
-    public void iniciar(Labirinto labirinto) {
+    public void iniciar(Partida partida, Labirinto labirinto) {
         if (executando) {
             return;
         }
-
+        this.partida = partida;
         this.labirinto = labirinto;
-
         executando = true;
-
-        thread = new Thread(this, "Inimigo-" + getX() + "-" + getY());
+        thread = new Thread(this, "Inimigo-" + simbolo + "-" + x + "-" + y);
+        thread.setDaemon(true);
         thread.start();
+    }
+
+    public void prepararTempo(long agoraMs) {
+        if (proximoMovimentoMs == 0) {
+            proximoMovimentoMs = agoraMs + INTERVALO_MOVIMENTO_MS * intervalo;
+        }
+    }
+
+    public boolean podeMoverAgora(long agoraMs) {
+        prepararTempo(agoraMs);
+        if (agoraMs < proximoMovimentoMs) {
+            return false;
+        }
+        proximoMovimentoMs = agoraMs + INTERVALO_MOVIMENTO_MS * intervalo;
+        return vivo;
+    }
+
+    public boolean isThreadAtual() {
+        return executando && Thread.currentThread() == thread;
     }
 
     public void parar() {
         executando = false;
-
-        if (thread != null) {
-            thread.interrupt();
+        Thread atual = thread;
+        if (atual != null) {
+            atual.interrupt();
         }
     }
 
     @Override
     public void run() {
-        while (executando && vivo) {
+        Thread atual = Thread.currentThread();
+        while (executando && vivo && atual == thread) {
             try {
-                Thread.sleep(INTERVALO_MOVIMENTO_MS);
-
-                if (executando && vivo) {
-                    labirinto.atualizarMovimentoInimigo(this);
-                }
-
+                Thread.sleep(40);
+                partida.atualizarInimigo(this, labirinto);
             } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
+                atual.interrupt();
                 break;
             }
         }
