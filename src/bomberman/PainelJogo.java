@@ -18,14 +18,11 @@ import java.awt.event.KeyEvent;
 public class PainelJogo extends JPanel {
 
     private static final int TAMANHO_TILE = 48;
-
     private final Map<Character, BufferedImage> sprites = new HashMap<>();
-
     private final Partida partida;
-
     private char direcaoAtual = '\0';
-
     private Timer timerMovimento;
+    private boolean jogoEncerrado = false;
 
     public PainelJogo(Partida partida) {
 
@@ -50,8 +47,9 @@ public class PainelJogo extends JPanel {
         timerMovimento = new Timer(120,e -> moverJogador());
         timerMovimento.start();
 
+
         // Atualiza a representação visual a cada 100 ms.
-        Timer timer = new Timer(100, e -> repaint());
+        Timer timer = new Timer(100, e -> atualizarJogo());
         timer.start();
     }
 
@@ -97,6 +95,37 @@ public class PainelJogo extends JPanel {
 
         g2.dispose();
     }
+    private void atualizarJogo() {
+        if (jogoEncerrado) {
+            return;
+        }
+
+        partida.verificarDanoJogador();
+
+        boolean terminou;
+        boolean venceu;
+
+        synchronized (partida.getLabirinto()) {
+            terminou = partida.terminou();
+            venceu = partida.venceu();
+        }
+
+        if (terminou) {
+            jogoEncerrado = true;
+            partida.pararInimigos();
+
+            repaint();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    venceu ? "Você venceu!" : "Game Over!"
+            );
+
+            return;
+        }
+
+        repaint();
+    }
     private void desenharTile(Graphics2D g, char simbolo, int x, int y) {
 
         BufferedImage imagem = sprites.get(simbolo);
@@ -135,6 +164,11 @@ public class PainelJogo extends JPanel {
             sprites.put('S', ImageIO.read(
                     getClass().getResource("/bomberman/recursos/personagens/inimigo_sabotador.png")));
 
+            sprites.put('+', ImageIO.read(
+                    getClass().getResource("/bomberman/recursos/objetos/fogo.png")));
+
+            sprites.put('B', ImageIO.read(
+                    getClass().getResource("/bomberman/recursos/objetos/bomba.png")));
         } catch (IOException | IllegalArgumentException e) {
             throw new RuntimeException("Erro ao carregar sprites!", e);
         }
@@ -178,7 +212,9 @@ public class PainelJogo extends JPanel {
         });
     }
     private void moverJogador() {
-
+        if (jogoEncerrado) {
+            return;
+        }
         if (direcaoAtual == '\0') {
             return;
         }
@@ -186,7 +222,7 @@ public class PainelJogo extends JPanel {
         Labirinto labirinto = partida.getLabirinto();
 
         try {
-            labirinto.getPersonagem().mover(direcaoAtual, labirinto);
+            labirinto.movimentarJogador(direcaoAtual);
         } catch (MovimentoInvalidoException e) {
             // O personagem não pode avançar nessa direção.
         }

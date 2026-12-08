@@ -163,5 +163,32 @@ public class Partida implements Serializable {
     public boolean isDebug() {
         return debug;
     }
+    public void iniciarInimigos() {
+        for (Inimigo inimigo : labirinto.getInimigos()) {
+            inimigo.iniciar(labirinto);
+        }
+    }
+
+    public void pararInimigos() {
+        for (Inimigo inimigo : labirinto.getInimigos()) {
+            inimigo.parar();
+        }
+    }
+    public void verificarDanoJogador() {
+        synchronized (labirinto) {
+            if (!labirinto.isJogadorAtingido()) {
+                return;
+            }
+
+            pararInimigos();
+
+            int vidas = labirinto.getPersonagem().getVidas();
+
+            if (vidas > 0) {
+                labirinto = new Labirinto(mapa, semente, dificil, vidas);
+                iniciarInimigos();
+            }
+        }
+    }
 }
 
