@@ -160,6 +160,19 @@ public class Partida implements Serializable {
     public Labirinto getLabirinto() {
         return labirinto;
     }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public boolean isDificil() {
+        return dificil;
+    }
+
+    public int getDicasRestantes() {
+        return dicasRestantes;
+    }
+
     public boolean isDebug() {
         return debug;
     }

@@ -1,7 +1,5 @@
 package bomberman;
 
-import javax.swing.JPanel;
-import javax.swing.Timer;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -9,117 +7,85 @@ import java.awt.FontMetrics;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.image.BufferedImage;
-import javax.imageio.ImageIO;
 import java.io.IOException;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.Map;
+import javax.imageio.ImageIO;
+import javax.swing.JPanel;
 
+/** Desenha o tabuleiro usando os sprites do projeto. */
 public class PainelJogo extends JPanel {
-
-    private static final int TAMANHO_TILE = 48;
-
+    private static final int TAMANHO_TILE = 40;
     private final Map<Character, BufferedImage> sprites = new HashMap<>();
-
     private final Partida partida;
 
     public PainelJogo(Partida partida) {
-
         this.partida = partida;
-
-        char[][] mapa = partida.getLabirinto()
-                .criarMapaVisual(partida.isDebug());
-
-        int largura = mapa[0].length * TAMANHO_TILE;
-        int altura = mapa.length * TAMANHO_TILE;
-
-        setPreferredSize(new Dimension(largura, altura));
-
+        char[][] mapa = partida.getLabirinto().criarMapaVisual(partida.isDebug());
+        setPreferredSize(new Dimension(mapa[0].length * TAMANHO_TILE,
+                mapa.length * TAMANHO_TILE));
         setBackground(Color.BLACK);
-
-        carregarSprites();
-
-        setFocusable(true);
-
-        // Atualiza a representação visual a cada 100 ms.
-        Timer timer = new Timer(100, e -> repaint());
-        timer.start();
+        carregarSprite('X', "tiles/parede.png");
+        carregarSprite('#', "tiles/caixote.png");
+        carregarSprite('.', "tiles/chao.png");
+        carregarSprite('P', "personagens/jogador.png");
+        carregarSprite('C', "personagens/inimigo_regular.png");
+        carregarSprite('R', "personagens/inimigo_rastreador.png");
+        carregarSprite('S', "personagens/inimigo_sabotador.png");
     }
 
     @Override
     protected void paintComponent(Graphics g) {
-
         super.paintComponent(g);
-
-        Graphics2D g2 = (Graphics2D) g.create();
-
-        char[][] mapa = partida.getLabirinto()
-                .criarMapaVisual(partida.isDebug());
-
-        for (int linha = 0; linha < mapa.length; linha++) {
-
-            for (int coluna = 0; coluna < mapa[linha].length; coluna++) {
-
-                int x = coluna * TAMANHO_TILE;
-                int y = linha * TAMANHO_TILE;
-
-                desenharTile(g2, mapa[linha][coluna],x,y);
-            }
-        }
-
-        g2.dispose();
-    }
-    private void desenharTile(Graphics2D g, char simbolo,int x,int y) {
-
-        BufferedImage imagem = sprites.get(simbolo);
-        char[][] mapa = partida.getLabirinto().criarMapaVisual(partida.isDebug());
-        if (imagem != null) {
-            for (int i = 0 ; i < mapa.length; i++) {
-                for (int j = 0; j < mapa[j].length; j++) {
-                    g.drawImage(
-                            sprites.get('.'),
-                            j * TAMANHO_TILE,
-                            i * TAMANHO_TILE,
-                            TAMANHO_TILE,
-                            TAMANHO_TILE,
-                            this
-                    );
+        Graphics2D desenho = (Graphics2D) g.create();
+        try {
+            char[][] mapa = partida.getLabirinto().criarMapaVisual(partida.isDebug());
+            for (int linha = 0; linha < mapa.length; linha++) {
+                for (int coluna = 0; coluna < mapa[linha].length; coluna++) {
+                    desenharTile(desenho, mapa[linha][coluna],
+                            coluna * TAMANHO_TILE, linha * TAMANHO_TILE);
                 }
             }
-            g.drawImage(
-                    imagem,
-                    x,
-                    y,
-                    TAMANHO_TILE,
-                    TAMANHO_TILE,
-                    this
-            );
+        } finally {
+            desenho.dispose();
         }
     }
-    private void carregarSprites() {
 
+    private void desenharTile(Graphics2D g, char simbolo, int x, int y) {
+        g.drawImage(sprites.get('.'), x, y, TAMANHO_TILE, TAMANHO_TILE, this);
+        if (simbolo == '.') {
+            return;
+        }
+        BufferedImage imagem = sprites.get(simbolo);
+        if (imagem != null) {
+            g.drawImage(imagem, x, y, TAMANHO_TILE, TAMANHO_TILE, this);
+            return;
+        }
+        // Bombas, fogo, itens e saída ainda não possuem sprites no projeto.
+        g.setColor(new Color(25, 31, 39));
+        g.fillRoundRect(x + 5, y + 5, 30, 30, 8, 8);
+        g.setColor(new Color(255, 220, 100));
+        g.setFont(getFont().deriveFont(Font.BOLD, 22f));
+        FontMetrics medidas = g.getFontMetrics();
+        String texto = String.valueOf(simbolo);
+        g.drawString(texto, x + (TAMANHO_TILE - medidas.stringWidth(texto)) / 2,
+                y + (TAMANHO_TILE - medidas.getHeight()) / 2 + medidas.getAscent());
+    }
+
+    private void carregarSprite(char simbolo, String caminho) {
+        URL recurso = getClass().getResource("/bomberman/recursos/" + caminho);
+        if (recurso == null) {
+            throw new IllegalStateException("Imagem não encontrada: " + caminho);
+        }
         try {
-            sprites.put('X', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/tiles/parede.png")));
-
-            sprites.put('#', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/tiles/caixote.png")));
-
-            sprites.put('.', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/tiles/chao.png")));
-
-            sprites.put('P', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/personagens/jogador.png")));
-            sprites.put('C', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/personagens/inimigo_regular.png")));
-
-            sprites.put('R', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/personagens/inimigo_rastreador.png")));
-
-            sprites.put('S', ImageIO.read(
-                    getClass().getResource("/bomberman/recursos/personagens/inimigo_sabotador.png")));
-
-        } catch (IOException | IllegalArgumentException e) {
-            throw new RuntimeException("Erro ao carregar sprites!", e);
+            BufferedImage imagem = ImageIO.read(recurso);
+            if (imagem == null) {
+                throw new IOException("Formato de imagem inválido.");
+            }
+            sprites.put(simbolo, imagem);
+        } catch (IOException e) {
+            throw new IllegalStateException("Não foi possível carregar: " + caminho, e);
         }
     }
 }

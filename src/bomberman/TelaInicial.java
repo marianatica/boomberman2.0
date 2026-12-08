@@ -38,8 +38,11 @@ public class TelaInicial extends javax.swing.JFrame {
         titulo.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         titulo.setText("Bomberman 2.0");
         botaoJogar.setText("Jogar");
-        botaoJogar.setEnabled(false);
-        botaoJogar.setToolTipText("A configuração da partida será implementada na próxima etapa.");
+        botaoJogar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                botaoJogarActionPerformed(evt);
+            }
+        });
         botaoRanking.setText("Ranking");
         botaoRanking.setEnabled(false);
         botaoRanking.setToolTipText("O ranking será implementado em uma próxima etapa.");
@@ -77,6 +80,10 @@ public class TelaInicial extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void botaoJogarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoJogarActionPerformed
+        new TelaConfiguracao(this).setVisible(true);
+    }//GEN-LAST:event_botaoJogarActionPerformed
 
     private void botaoSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSairActionPerformed
         dispose();
