@@ -8,16 +8,15 @@
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/bomberman/Inimigo.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Inimigo.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/bomberman/Labirinto.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Labirinto.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$1.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$1.class" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$2.class" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PainelJogo.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/bomberman/Partida.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Partida.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/TelaInicial$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/TelaInicial$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/TelaInicial$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/TelaInicial$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/TelaInicial.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/TelaInicial.class" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/out/production/bomberman/TestePainel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/TestePainel.class" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bomberman/Inimigo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Inimigo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bomberman/Labirinto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Labirinto.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/bomberman/PainelJogo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/PainelJogo.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bomberman/Partida.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Partida.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/bomberman/TestePainel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/TestePainel.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -98,13 +97,14 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Bomberman.executor": "Run",
+    "Application.TelaInicial.executor": "Run",
     "Application.TestePainel.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
     "codeWithMe.voiceChat.enabledByDefault": "false",
-    "git-widget-placeholder": "main",
+    "git-widget-placeholder": "teste",
     "kotlin-language-version-configured": "true",
     "node.js.detected.package.eslint": "true",
     "node.js.detected.package.tslint": "true",
@@ -120,8 +120,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-63390994e64e-intellij.indexing.shared.core-IU-262.8665.258" />
-        <option value="bundled-js-predefined-d6986cc7102b-4abd2a77f808-JavaScript-IU-262.8665.258" />
+        <option value="bundled-jdk-30f59d01ecdd-ac68fc9d2b05-intellij.indexing.shared.core-IU-263.7307.353" />
       </set>
     </attachedChunks>
   </component>

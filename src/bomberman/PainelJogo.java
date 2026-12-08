@@ -33,6 +33,8 @@ public class PainelJogo extends JPanel {
         carregarSprite('C', "personagens/inimigo_regular.png");
         carregarSprite('R', "personagens/inimigo_rastreador.png");
         carregarSprite('S', "personagens/inimigo_sabotador.png");
+        carregarSprite('B', "objetos/bomba.png");
+        carregarSprite('+', "objetos/fogo.png");
     }
 
     @Override
