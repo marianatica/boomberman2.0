@@ -5,9 +5,19 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="571441df-a2e6-4a85-92bb-16f8c403b083" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bomberman.iml" beforeDir="false" afterPath="$PROJECT_DIR$/bomberman.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Inimigo.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Inimigo.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Labirinto.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Labirinto.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$1.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$1.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$2.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PainelJogo$2.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/PainelJogo.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/PainelJogo.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/Partida.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/Partida.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/out/production/bomberman/TestePainel.class" beforeDir="false" afterPath="$PROJECT_DIR$/out/production/bomberman/TestePainel.class" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Inimigo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Inimigo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Labirinto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Labirinto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/PainelJogo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/PainelJogo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Partida.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Partida.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/TestePainel.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/TestePainel.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,10 +27,69 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 7
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.1610456998057669E-8" />
+      <entry key="MS500" value="0.025880333166704548" />
+      <entry key="S2" value="0.40110961826452146" />
+      <entry key="S5" value="0.7148827251551059" />
+      <entry key="S10" value="1.075466912973386" />
+      <entry key="S30" value="2.23187405182846" />
+      <entry key="S60" value="3.020343669834952" />
+      <entry key="M2" value="3.8948072792170767" />
+      <entry key="M5" value="5.195254919207879" />
+      <entry key="M10" value="6.6959176769515425" />
+      <entry key="M15" value="9.205966168476587" />
+      <entry key="M30" value="21.010288105672828" />
+      <entry key="H1" value="43.24283989212605" />
+      <entry key="H2" value="67.13106419368764" />
+      <entry key="H4" value="85.10196471166972" />
+      <entry key="D1" value="104.52481360796119" />
+      <entry key="W1" value="108.34741457321137" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000345190967808" />
+      <entry key="S5" value="1.0240199871885298" />
+      <entry key="S10" value="1.2178152417882602" />
+      <entry key="S30" value="1.955445441961166" />
+      <entry key="S60" value="2.488254688474056" />
+      <entry key="M2" value="3.5261186090606507" />
+      <entry key="M5" value="5.896337700323034" />
+      <entry key="M10" value="7.878695968151276" />
+      <entry key="M15" value="9.451711072508347" />
+      <entry key="M30" value="13.749330403075609" />
+      <entry key="H1" value="19.63149170976829" />
+      <entry key="H2" value="25.131965396628363" />
+      <entry key="H4" value="29.022143855598472" />
+      <entry key="D1" value="33.081156553360046" />
+      <entry key="W1" value="33.86634645224566" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="2.943866938680196E-4" />
+      <entry key="MS500" value="0.20372187641490325" />
+      <entry key="S2" value="0.9555642245392237" />
+      <entry key="S5" value="1.4951106997660453" />
+      <entry key="S10" value="2.111525296600169" />
+      <entry key="S30" value="4.05133398000902" />
+      <entry key="S60" value="5.414608621981506" />
+      <entry key="M2" value="7.359332701939381" />
+      <entry key="M5" value="11.058011499100196" />
+      <entry key="M10" value="14.55333318094615" />
+      <entry key="M15" value="18.63940678341873" />
+      <entry key="M30" value="34.74224074114492" />
+      <entry key="H1" value="62.85859324970606" />
+      <entry key="H2" value="92.25153735016941" />
+      <entry key="H4" value="114.11702709747635" />
+      <entry key="D1" value="137.60455221592423" />
+      <entry key="W1" value="142.2135518179427" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 7
+}</component>
   <component name="ProjectId" id="3MFoLfAsRZb2BXrzX6ljRYyMrLo" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -29,6 +98,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Bomberman.executor": "Run",
+    "Application.TestePainel.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
@@ -67,5 +137,21 @@
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
+  </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/bomberman/PainelJogo.java</url>
+          <line>211</line>
+          <option name="timeStamp" value="4" />
+        </line-breakpoint>
+        <line-breakpoint enabled="true" type="java-line">
+          <url>file://$PROJECT_DIR$/src/bomberman/PainelJogo.java</url>
+          <line>145</line>
+          <option name="timeStamp" value="5" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
   </component>
 </project>

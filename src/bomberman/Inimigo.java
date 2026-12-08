@@ -6,10 +6,15 @@ import java.util.List;
 /**
  * @author Mariana e Luiz
  */
-public abstract class Inimigo extends ElementoLabirinto implements IDestrutivel {
+public abstract class Inimigo extends ElementoLabirinto implements IDestrutivel, Runnable{
     private static final long serialVersionUID = 1L;
     private final int intervalo;
-    private boolean vivo = true;
+    private volatile boolean vivo = true;
+
+    private static final int INTERVALO_MOVIMENTO_MS = 500;
+    private transient boolean executando = false;
+    private transient Thread thread;
+    private transient Labirinto labirinto;
 
     protected Inimigo(int intervalo, int x, int y, char simbolo) {
         super(x, y, simbolo);
@@ -43,5 +48,43 @@ public abstract class Inimigo extends ElementoLabirinto implements IDestrutivel 
 
     public boolean isVivo() {
         return vivo;
+    }
+
+    public void iniciar(Labirinto labirinto) {
+        if (executando) {
+            return;
+        }
+
+        this.labirinto = labirinto;
+
+        executando = true;
+
+        thread = new Thread(this, "Inimigo-" + getX() + "-" + getY());
+        thread.start();
+    }
+
+    public void parar() {
+        executando = false;
+
+        if (thread != null) {
+            thread.interrupt();
+        }
+    }
+
+    @Override
+    public void run() {
+        while (executando && vivo) {
+            try {
+                Thread.sleep(INTERVALO_MOVIMENTO_MS);
+
+                if (executando && vivo) {
+                    labirinto.atualizarMovimentoInimigo(this);
+                }
+
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                break;
+            }
+        }
     }
 }

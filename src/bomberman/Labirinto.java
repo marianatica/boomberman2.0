@@ -382,4 +382,38 @@ public class Labirinto implements Serializable {
 
         return mapaVisual;
     }
+    public synchronized void atualizarMovimentoInimigo(Inimigo inimigo) {
+        if (!inimigo.isVivo() || jogadorAtingido) {
+            return;
+        }
+
+        inimigo.mover(personagem, this);
+
+        if (inimigo.getX() == personagem.getX()
+                && inimigo.getY() == personagem.getY()) {
+            causarDanoAoJogador();
+        }
+    }
+    public List<Inimigo> getInimigos() {
+        return inimigos;
+    }
+    public synchronized void movimentarJogador(char direcao)
+            throws MovimentoInvalidoException {
+        if (jogadorAtingido) {
+            return;
+        }
+                personagem.mover(direcao, this);
+
+                Inimigo inimigo = inimigoEm(
+                personagem.getX(),
+                personagem.getY()
+            );
+
+                if (inimigo != null && inimigo.isVivo()) {
+                    causarDanoAoJogador();
+                }
+            }
+    public synchronized boolean isJogadorAtingido(){
+        return jogadorAtingido;
+    }
 }
