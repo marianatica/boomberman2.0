@@ -165,3 +165,14 @@ A entrega estará concluída após a confirmação de envio no e-Aula. A apresen
 
 - Compilação adicional aprovada em outra pasta contendo apenas fontes, recursos e configuração compartilhada do Ant/NetBeans; mapa e imagens conferidos dentro do JAR.
 
+
+## Ajuste do fluxo de saída — 08/12/2026
+
+- [x] Apresentar Salvar e sair, Reiniciar Jogo, Novo Jogo e Continuar durante a partida.
+- [x] Pedir confirmação ao usar Sair ou fechar a janela inicial; oferecer salvar quando existe uma partida disponível.
+- [x] Manter no menu a partida interrompida ao escolher Novo Jogo, permitindo salvá-la antes de encerrar o programa.
+- [x] Verificar pela interface: cancelar a saída, reiniciar com o mesmo mapa e tempo zerado, voltar ao menu, fechar pela janela e salvar antes de encerrar.
+- [x] Ler o arquivo gravado pelo novo fluxo e conferir nome, vidas e pausa.
+- [x] Compilar novamente com JDK 22 e Ant.
+
+Continuam pendentes as partidas completas nas duas dificuldades e a conferência da interpretação dos mapas com o professor.

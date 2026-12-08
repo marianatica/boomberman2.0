@@ -23,9 +23,9 @@ Depois da compilação, também é possível executar `java -jar dist/Bomberman.
 | Espaço | Pausar/continuar inimigos, bombas e relógio |
 | I | Consultar linha e coluna, de 0 a 12; até três dicas |
 | G | Mostrar/esconder conteúdos dos caixotes no DEBUG |
-| Q | Salvar e sair, encerrar, reiniciar ou continuar |
+| Q | Salvar e sair, Reiniciar Jogo, Novo Jogo ou Continuar |
 
-As mesmas ações estão disponíveis nos botões abaixo do mapa. A dica consulta power-ups escondidos a até três células da posição informada. Cancelar a consulta não consome uma dica.
+As mesmas ações estão disponíveis nos botões abaixo do mapa. A dica consulta power-ups escondidos a até três células da posição informada. Cancelar a consulta não consome uma dica. Novo Jogo retorna ao menu inicial; Sair nesse menu pede confirmação e oferece salvar se houver uma partida ainda em andamento. O botão de fechar a janela segue as mesmas opções.
 
 ## Regras e funcionamento
 

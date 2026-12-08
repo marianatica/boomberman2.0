@@ -273,7 +273,7 @@ public class TelaJogo extends JFrame {
         direcaoAtual = 0;
         dialogoAberto = true;
         try {
-            String[] opcoes = {"Salvar e sair", "Encerrar", "Reiniciar Jogo", "Continuar"};
+            String[] opcoes = {"Salvar e sair", "Reiniciar Jogo", "Novo Jogo", "Continuar"};
             int escolha = JOptionPane.showOptionDialog(this, "O que deseja fazer?", "Sair da partida",
                     JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opcoes, opcoes[3]);
             if (escolha == 0) {
@@ -284,12 +284,11 @@ public class TelaJogo extends JFrame {
                     JOptionPane.showMessageDialog(this, "Não foi possível salvar.\n" + e.getMessage(),
                             "Erro ao salvar", JOptionPane.ERROR_MESSAGE);
                 }
-            } else if (escolha == 1) { voltarAoInicio(); }
-            else if (escolha == 2) {
+            } else if (escolha == 1) {
                 partida.reiniciar(); partida.continuar();
                 mensagem.setText("Partida reiniciada com o mesmo mapa e dificuldade.");
                 estavaPausada = false;
-            }
+            } else if (escolha == 2) { voltarAoInicio(); }
         } finally {
             dialogoAberto = false;
             if (isDisplayable() && !estavaPausada && !partida.terminou()) { partida.continuar(); }
@@ -298,6 +297,10 @@ public class TelaJogo extends JFrame {
     }
 
     private void voltarAoInicio() {
+        partida.parar();
+        if (inicio instanceof TelaInicial) {
+            ((TelaInicial) inicio).guardarPartida(partida);
+        }
         inicio.setVisible(true);
         dispose();
     }

@@ -9,12 +9,20 @@ package bomberman;
  * @author Mariana
  */
 public class TelaInicial extends javax.swing.JFrame {
+    private Partida partidaParaSalvar;
+    private boolean confirmandoSaida;
 
     /**
      * Creates new form TelaInicial
      */
     public TelaInicial() {
         initComponents();
+        addWindowListener(new java.awt.event.WindowAdapter() {
+            @Override
+            public void windowClosing(java.awt.event.WindowEvent evento) {
+                sairDoPrograma();
+            }
+        });
     }
 
     /**
@@ -30,7 +38,7 @@ public class TelaInicial extends javax.swing.JFrame {
         botaoRanking = new javax.swing.JButton();
         botaoSair = new javax.swing.JButton();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setTitle("Bomberman 2.0");
         setResizable(false);
 
@@ -98,8 +106,48 @@ public class TelaInicial extends javax.swing.JFrame {
     }//GEN-LAST:event_botaoRankingActionPerformed
 
     private void botaoSairActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_botaoSairActionPerformed
-        dispose();
+        sairDoPrograma();
     }//GEN-LAST:event_botaoSairActionPerformed
+
+    void guardarPartida(Partida partida) {
+        partidaParaSalvar = partida;
+    }
+
+    private void sairDoPrograma() {
+        if (confirmandoSaida) {
+            return;
+        }
+        confirmandoSaida = true;
+        try {
+            boolean podeSalvar = partidaParaSalvar != null && !partidaParaSalvar.terminou();
+            String[] opcoes = podeSalvar
+                    ? new String[]{"Salvar e encerrar", "Encerrar", "Cancelar"}
+                    : new String[]{"Encerrar", "Cancelar"};
+            int escolha = javax.swing.JOptionPane.showOptionDialog(this,
+                    podeSalvar ? "Deseja salvar a partida antes de encerrar?"
+                            : "Deseja encerrar o jogo?",
+                    "Sair do Bomberman", javax.swing.JOptionPane.DEFAULT_OPTION,
+                    javax.swing.JOptionPane.QUESTION_MESSAGE, null, opcoes, opcoes[opcoes.length - 1]);
+            if (podeSalvar && escolha == 0) {
+                try {
+                    partidaParaSalvar.salvar(new java.io.File("partida-bomberman.dat"));
+                } catch (java.io.IOException erro) {
+                    javax.swing.JOptionPane.showMessageDialog(this,
+                            "Não foi possível salvar.\n" + erro.getMessage(),
+                            "Erro ao salvar", javax.swing.JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            } else if (escolha != (podeSalvar ? 1 : 0)) {
+                return;
+            }
+            if (partidaParaSalvar != null) {
+                partidaParaSalvar.parar();
+            }
+            dispose();
+        } finally {
+            confirmandoSaida = false;
+        }
+    }
 
     /**
      * @param args the command line arguments
