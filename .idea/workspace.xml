@@ -5,9 +5,9 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="571441df-a2e6-4a85-92bb-16f8c403b083" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/bomberman.iml" beforeDir="false" afterPath="$PROJECT_DIR$/bomberman.iml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Labirinto.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Labirinto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/bomberman/Partida.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/bomberman/Partida.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -17,10 +17,69 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 7
-}]]></component>
+  <component name="NextEditCompletionFeaturesState">
+    <decayedCancelled>
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0000018784773546" />
+      <entry key="S5" value="1.0076106850810929" />
+      <entry key="S10" value="1.1492761829321227" />
+      <entry key="S30" value="3.4385173063240035" />
+      <entry key="S60" value="9.051571752658587" />
+      <entry key="M2" value="19.446399404517553" />
+      <entry key="M5" value="36.972584892326225" />
+      <entry key="M10" value="48.59627426581573" />
+      <entry key="M15" value="53.760977248888686" />
+      <entry key="M30" value="59.823196517237506" />
+      <entry key="H1" value="63.256440602511276" />
+      <entry key="H2" value="65.08722135158757" />
+      <entry key="H4" value="66.03306880835622" />
+      <entry key="D1" value="66.83735507600998" />
+      <entry key="W1" value="66.97672818885579" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="4.00824815872983E-209" />
+      <entry key="MS500" value="2.092140870443641E-42" />
+      <entry key="S2" value="3.838909506963416E-11" />
+      <entry key="S5" value="8.00542246048023E-5" />
+      <entry key="S10" value="0.012953306583334651" />
+      <entry key="S30" value="0.5978490921419605" />
+      <entry key="S60" value="1.9554634467866001" />
+      <entry key="M2" value="3.981126759752822" />
+      <entry key="M5" value="6.810879629488344" />
+      <entry key="M10" value="8.493915084868235" />
+      <entry key="M15" value="9.212759568934725" />
+      <entry key="M30" value="10.039754997498347" />
+      <entry key="H1" value="10.501390993950162" />
+      <entry key="H2" value="10.745818505520743" />
+      <entry key="H4" value="10.871656243437002" />
+      <entry key="D1" value="10.978432388922586" />
+      <entry key="W1" value="10.996914539207381" />
+    </decayedSelected>
+    <decayedShown>
+      <entry key="MS100" value="0.8950250709279725" />
+      <entry key="MS500" value="0.9780634734473393" />
+      <entry key="S2" value="0.9944711229419778" />
+      <entry key="S5" value="1.0034506193547685" />
+      <entry key="S10" value="1.1385094394354927" />
+      <entry key="S30" value="3.90535177912851" />
+      <entry key="S60" value="10.812184860116588" />
+      <entry key="M2" value="23.231169696023827" />
+      <entry key="M5" value="43.64807529234055" />
+      <entry key="M10" value="57.005463744259316" />
+      <entry key="M15" value="62.91241485718446" />
+      <entry key="M30" value="69.82951534049917" />
+      <entry key="H1" value="73.74034107800509" />
+      <entry key="H2" value="75.82409043583112" />
+      <entry key="H4" value="76.90019783301034" />
+      <entry key="D1" value="77.81502550686179" />
+      <entry key="W1" value="77.97353369344748" />
+    </decayedShown>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 7
+}</component>
   <component name="ProjectId" id="3MFoLfAsRZb2BXrzX6ljRYyMrLo" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -29,6 +88,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Application.Bomberman.executor": "Run",
+    "Application.TestePainel.executor": "Run",
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",

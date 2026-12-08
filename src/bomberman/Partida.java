@@ -156,4 +156,12 @@ public class Partida implements Serializable {
             throw new IOException("Dados da partida antiga inválidos: " + e.getMessage(), e);
         }
     }
+
+    public Labirinto getLabirinto() {
+        return labirinto;
+    }
+    public boolean isDebug() {
+        return debug;
+    }
 }
+
