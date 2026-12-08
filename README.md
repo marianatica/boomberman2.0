@@ -1,66 +1,71 @@
 # Bomberman 2.0
 
-Jogo em Java desenvolvido por Mariana Ferreira Tica e Luiz Pedro para o trabalho final de Programação Orientada a Objetos da UFPel, semestre 2026/2.
-
-O objetivo é eliminar os inimigos com bombas, destruir caixotes e encontrar a saída. A etapa final acrescentará interface gráfica, execução em tempo real, pausa e ranking persistente.
-
-## Estado atual
-
-A primeira janela Swing já está disponível, com título e os botões Jogar, Ranking e Sair. Sair fecha a janela. Jogar e Ranking ficam desativados até suas próximas etapas.
-
-A base clonada do [Bomberman original](https://github.com/marianatica/bomberman) funciona no console e por turnos. Inclui colisões, três tipos de inimigo, bombas, power-ups, saída, dicas, DEBUG e salvamento por serialização. As funcionalidades da etapa final estão detalhadas em [planejamento.md](planejamento.md).
-
-O projeto usa um mapa-base quadrado de 13 × 13 em `src/bomberman/mapa.txt`. As posições de caixotes e inimigos são sorteadas a cada novo jogo. A mesma semente reproduz a disposição inicial ao reiniciar.
+Jogo em Java de Mariana Ferreira Tica e Luiz Pedro para o trabalho final de Programação Orientada a Objetos da UFPel, semestre 2026/2. O objetivo é eliminar todos os inimigos e alcançar a saída escondida em um caixote.
 
 ## Executar
 
-Requisitos atuais são JDK 22 e Apache NetBeans com suporte a projetos Java Ant.
+Requisitos: **JDK 22** e Apache NetBeans com suporte a projetos Java Ant.
 
-1. Clone este repositório.
-   ```sh
-   git clone https://github.com/marianatica/boomberman2.0.git
-   ```
-2. No NetBeans, use **File > Open Project** e selecione a pasta `boomberman2.0`.
-3. Confira o JDK 22 nas propriedades do projeto e execute **Clean and Build**.
-4. Use **Run Project** para abrir a janela inicial. A classe de entrada é `bomberman.TelaInicial`.
-5. Para testar a versão de console, abra `Bomberman.java`, use **Run File** e digite os comandos na janela **Output**, pressionando Enter.
+1. Clone `https://github.com/marianatica/boomberman2.0.git` e selecione a branch que deseja testar.
+2. No NetBeans, use **File > Open Project** e selecione a pasta do projeto.
+3. Confira o JDK nas propriedades e execute **Clean and Build**.
+4. Use **Run Project**. A classe principal é `bomberman.TelaInicial`.
+5. Clique em **Jogar**, informe seu nome e escolha Fácil ou Difícil. **Carregar jogo salvo** restaura a partida em pausa.
 
-Após gerar o JAR, também é possível executar na pasta do projeto.
+Depois da compilação, também é possível executar `java -jar dist/Bomberman.jar`. O mapa e as imagens estão incluídos no JAR. A classe `Bomberman` conserva a versão anterior de console e por turnos; a versão final gráfica começa em `TelaInicial`.
 
-```sh
-java -jar dist/Bomberman.jar
-```
+## Controles da versão gráfica
 
-## Controles atuais
-
-| Comando | Ação |
+| Tecla ou botão | Ação |
 | --- | --- |
-| W, A, S, D | Movimentar |
-| B | Plantar bomba |
-| T | Esperar um turno |
-| I | Pedir dica |
-| G | Alternar DEBUG |
-| Q | Abrir opções de saída, salvamento e reinício |
+| W/A/S/D ou setas | Movimentar; segurar a tecla repete o movimento |
+| B | Plantar bomba, respeitando a capacidade atual |
+| Espaço | Pausar/continuar inimigos, bombas e relógio |
+| I | Consultar linha e coluna, de 0 a 12; até três dicas |
+| G | Mostrar/esconder conteúdos dos caixotes no DEBUG |
+| Q | Salvar e sair, encerrar, reiniciar ou continuar |
 
-Atualmente a bomba detona após cinco turnos posteriores ao plantio. A etapa final usará cinco segundos. No fácil há um inimigo comum e um rastreador. No difícil há dois comuns, um rastreador e um sabotador.
+As mesmas ações estão disponíveis nos botões abaixo do mapa. A dica consulta power-ups escondidos a até três células da posição informada. Cancelar a consulta não consome uma dica.
 
-## Organização
+## Regras e funcionamento
 
-| Arquivo ou classe | Responsabilidade |
+- Um único mapa-base de **13 × 13**, em `src/bomberman/mapa.txt`. Cada novo jogo sorteia caixotes e inimigos; reiniciar usa a mesma semente e recupera a distribuição inicial.
+- Início com três vidas, uma bomba simultânea e alcance de uma célula. Perder uma vida reinicia a fase com as vidas restantes; Reiniciar Jogo restaura três vidas, melhorias iniciais e três dicas.
+- Fácil: um inimigo comum e um rastreador. Difícil: dois comuns, um rastreador e um sabotador. O comum anda a cada segundo; os demais, a cada meio segundo. Cada inimigo possui uma thread.
+- Bombas detonam após **cinco segundos ativos**. A explosão segue em cruz, para na parede e destrói o primeiro caixote encontrado em cada direção. Bombas atingidas detonam em cadeia. O fogo permanece por 650 ms ativos.
+- O sabotador pode transformar uma bomba em armadilha durante a primeira metade do fusível. A armadilha fica disfarçada de caixote e detona com o contato do jogador ou com uma explosão.
+- Os itens aumentam alcance e capacidade de bombas. A saída só permite vencer depois que todos os inimigos forem eliminados, com o jogador vivo.
+- Uma thread gerencia as bombas. O estado compartilhado é coordenado pela `Partida`; os componentes Swing são atualizados na thread de eventos. Pausas não contam no tempo de jogo.
+
+Paredes, chão, caixotes, jogador e inimigos usam as imagens existentes. Bombas (`B`), fogo (`+`), itens (`A`, `M`) e saída (`E`) usam símbolos visíveis quando não há imagem disponível.
+
+## Salvamento e ranking
+
+Os arquivos são criados no **diretório de execução**, não dentro do JAR:
+
+- `partida-bomberman.dat`: estado serializado, com posições, vidas, melhorias, dicas, bombas, armadilhas, fusíveis e tempo ativo. Carregar começa em pausa. Threads são recriadas; não são serializadas. Há compatibilidade com o salvamento anterior em `.dat` e `.txt`.
+- `ranking-bomberman.dat`: até dez vitórias, ordenadas pelo menor tempo ativo, mostrando jogador e dificuldade. Empates mantêm a ordem de registro. A mesma partida salva não gera registros repetidos.
+
+Esses dados e as configurações privadas do NetBeans são ignorados pelo Git. Salvar e carregar na pasta de outra cópia do projeto utiliza os arquivos daquela pasta.
+
+## Classes principais
+
+| Classe | Responsabilidade |
 | --- | --- |
-| `Bomberman` | Entrada do programa e menus |
-| `Partida` | Estado geral, dicas, reinício e persistência |
-| `Labirinto` | Tabuleiro, colisões e atualização das regras |
+| `TelaInicial`, `TelaConfiguracao`, `TelaRanking` | Menu, nome/dificuldade, carregamento e tabela de resultados |
+| `TelaJogo`, `PainelJogo` | Comandos, mensagens e desenho do estado da partida |
+| `Partida` | Estado geral, tempo ativo, pausa, threads, dicas, reinício e serialização |
+| `Labirinto` | Mapa, colisões, fogo, detonações, coleta e condições de vitória |
 | `ElementoLabirinto` | Posição e símbolo comuns às entidades |
 | `Personagem`, `Inimigo` e subclasses | Jogador e comportamentos dos inimigos |
 | `Bomba`, `Explosao`, `Caixote`, `Parede`, `PowerUp` e subclasses | Combate e cenário |
 | `IDestrutivel` | Contrato de reação à explosão |
-| `nbproject/` e `build.xml` | Configuração e compilação pelo NetBeans/Ant |
+| `Ranking`, `RegistroRanking` | Persistência e ordenação das vitórias |
 
-`partida-bomberman.dat` é gravado no diretório de execução. O jogo também consegue ler partidas antigas em `.txt`. Arquivos de partida são ignorados pelo Git.
+## Verificação e entrega
 
-## Entrega
+Em 08/12/2026, o projeto compilou com JDK 22/Ant e o JAR foi aberto para conferir menu, configuração, mapa, DEBUG, pausa, dica, derrota, salvamento e carregamento. Testes controlados verificaram regras de combate, fusíveis, estado salvo, encerramento das threads e ranking. **Isso não substitui terminar uma partida manualmente em cada dificuldade nem conferir a execução no NetBeans dos integrantes.**
 
-Prazo informado no enunciado final é **08/12/2026 às 23h59**, no horário de Brasília. Código e apresentação representam 80% da avaliação, e o relatório representa 20%. A apresentação é obrigatória.
+O prazo do enunciado é **08/12/2026 às 23h59**, horário de Brasília. Código e apresentação representam 80% da avaliação; relatório, 20%. O relatório atualizado e o ensaio da apresentação continuam pendentes. O relatório fica fora deste repositório, conforme a organização solicitada.
 
-As tarefas e os critérios para concluir cada etapa estão em [planejamento.md](planejamento.md).
+Consulte [planejamento.md](planejamento.md) para as tarefas verificadas e as pendências de entrega.
