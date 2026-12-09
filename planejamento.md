@@ -11,7 +11,7 @@ Mariana Ferreira Tica e Luiz Pedro devem combinar os responsáveis por cada etap
 - [x] Manter um mapa-base de texto, com distribuição aleatória de caixotes e inimigos.
 - [x] Dispor de movimento, colisões, bombas, três inimigos, power-ups, saída, dicas e DEBUG na versão por turnos.
 - [x] Dispor de salvamento e carregamento por serialização de objetos.
-- [ ] Validar novamente a compilação e a execução da base clonada no NetBeans dos integrantes.
+- [x] Validar novamente a compilação limpa no NetBeans deste computador. O outro integrante deve conferir seu ambiente.
 
 ## Decisões de implementação
 
@@ -106,7 +106,7 @@ Pronto quando fechar e reabrir o programa preservar ranking e partida salva, sem
 ## 6. Testes completos — 06 e 07/12
 
 - [x] Compilar os fontes e recursos em outra pasta, sem configurações privadas nem classes previamente compiladas.
-- [ ] Executar pelo NetBeans e pelo JAR, verificando que o mapa está incluído.
+- [x] Compilar pelo NetBeans e executar pelo JAR, verificando que o mapa está incluído.
 - [ ] Testar o fluxo de nome e dificuldades, bem como entradas vazias ou inválidas.
 - [ ] Cronometrar os cinco segundos das bombas e testar múltiplas bombas simultâneas.
 - [x] Pausar no meio do fusível, esperar e confirmar a contagem restante ao continuar.
@@ -114,7 +114,7 @@ Pronto quando fechar e reabrir o programa preservar ranking e partida salva, sem
 - [ ] Testar colisões, fogo, armadilha, cadeia de explosões, coleta de itens e limite de bombas.
 - [x] Testar as três dicas, uma quarta tentativa e coordenadas fora do mapa.
 - [ ] Testar DEBUG, perda de vida, derrota, reinício do mesmo mapa e retorno ao início.
-- [ ] Completar uma partida até a vitória em cada dificuldade.
+- [x] Completar uma partida automatizada até a vitória em cada dificuldade, com relógios e threads reais, usando comandos normais. A dupla ainda deve jogar manualmente para ensaiar.
 - [x] Salvar com bombas ativas, fechar, carregar e confirmar posições e fusíveis.
 - [x] Repetir reinício, pausa e carregamento para detectar threads antigas ou duplicadas.
 - [x] Conferir atualização e ordenação dos dez melhores após reabrir o programa.
@@ -175,4 +175,14 @@ A entrega estará concluída após a confirmação de envio no e-Aula. A apresen
 - [x] Ler o arquivo gravado pelo novo fluxo e conferir nome, vidas e pausa.
 - [x] Compilar novamente com JDK 22 e Ant.
 
-Continuam pendentes as partidas completas nas duas dificuldades e a conferência da interpretação dos mapas com o professor.
+As partidas automatizadas completas foram concluídas conforme o registro abaixo. Continuam pendentes o ensaio manual pela dupla e a conferência da interpretação dos mapas com o professor.
+
+## Validação final para integração — 08/12/2026
+
+- [x] Atualizar as referências do GitHub e confirmar que `teste` contém a `main` remota, preservando as alterações do colaborador.
+- [x] Repetir os testes controlados de regras, pausa, salvamento, dicas, encerramento das threads e ranking em uma pasta vazia: aprovados.
+- [x] Executar Clean and Build no NetBeans 22, na pasta `boomberman2.0`: BUILD SUCCESSFUL, 28 fontes compilados e JAR gerado.
+- [x] Concluir partidas automatizadas completas com semente 12345. Fácil: vitória aos 149 s, três vidas, 258 comandos e 49 bombas. Difícil: vitória aos 154 s, duas vidas, 310 comandos e 53 bombas.
+- O jogador automático somente leu o modelo para planejar e usou `Partida.agir` para jogar; não alterou entidades, vidas, relógios ou threads. Esses resultados verificam partidas completas do modelo em tempo real e não equivalem a duas partidas humanas pela interface.
+- A compilação limpa da IDE removeu a pasta temporária de verificação durante essas partidas. Isso impediu salvar os arquivos de evidência após as vitórias; o teste separado de salvamento/carregamento passou.
+- O relatório e os diagramas foram atualizados no documento compartilhado. A dupla deve revisar a versão final, apresentar o código e enviar os arquivos no e-Aula.

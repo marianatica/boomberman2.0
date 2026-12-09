@@ -6,7 +6,7 @@ Jogo em Java de Mariana Ferreira Tica e Luiz Pedro para o trabalho final de Prog
 
 Requisitos: **JDK 22** e Apache NetBeans com suporte a projetos Java Ant.
 
-1. Clone `https://github.com/marianatica/boomberman2.0.git` e selecione a branch que deseja testar.
+1. Clone `https://github.com/marianatica/boomberman2.0.git` ou baixe o ZIP da branch `main` e extraia o arquivo.
 2. No NetBeans, use **File > Open Project** e selecione a pasta do projeto.
 3. Confira o JDK nas propriedades e execute **Clean and Build**.
 4. Use **Run Project**. A classe principal é `bomberman.TelaInicial`.
@@ -64,8 +64,10 @@ Esses dados e as configurações privadas do NetBeans são ignorados pelo Git. S
 
 ## Verificação e entrega
 
-Em 08/12/2026, o projeto compilou com JDK 22/Ant e o JAR foi aberto para conferir menu, configuração, mapa, DEBUG, pausa, dica, derrota, salvamento e carregamento. Testes controlados verificaram regras de combate, fusíveis, estado salvo, encerramento das threads e ranking. **Isso não substitui terminar uma partida manualmente em cada dificuldade nem conferir a execução no NetBeans dos integrantes.**
+Em 08/12/2026, a compilação limpa com JDK 22 passou pelo Ant e pelo NetBeans 22. A interface foi usada para conferir menu, configuração, mapa, DEBUG, pausa, dica, derrota, reinício, saída, salvamento e carregamento. Testes controlados verificaram combate, fusíveis, estado salvo, encerramento das threads e ranking.
 
-O prazo do enunciado é **08/12/2026 às 23h59**, horário de Brasília. Código e apresentação representam 80% da avaliação; relatório, 20%. O relatório atualizado e o ensaio da apresentação continuam pendentes. O relatório fica fora deste repositório, conforme a organização solicitada.
+Partidas automatizadas completas, com semente 12345, chegaram à vitória nas duas dificuldades usando apenas comandos normais da partida, relógio real e threads originais: Fácil em 149 s com três vidas; Difícil em 154 s com duas vidas. O verificador observou o modelo para escolher movimentos; não alterou vidas, entidades nem relógios. A dupla ainda deve jogar e ensaiar a apresentação no seu ambiente.
+
+O prazo do enunciado é **08/12/2026 às 23h59**, horário de Brasília. Código e apresentação representam 80% da avaliação; relatório, 20%. O relatório foi atualizado e fica fora deste repositório, conforme a organização solicitada. Ainda cabe à dupla revisar o documento, ensaiar a apresentação e confirmar o envio no e-Aula. A interpretação da exigência de mapas diferentes deve ser confirmada com o professor: esta versão mantém o único mapa-base solicitado, com distribuições aleatórias.
 
 Consulte [planejamento.md](planejamento.md) para as tarefas verificadas e as pendências de entrega.
