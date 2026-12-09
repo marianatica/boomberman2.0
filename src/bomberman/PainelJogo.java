@@ -64,7 +64,7 @@ public class PainelJogo extends JPanel {
             g.drawImage(imagem, x, y, TAMANHO_TILE, TAMANHO_TILE, this);
             return;
         }
-        // Bombas, fogo, itens e saída ainda não possuem sprites no projeto.
+        // Itens e saída usam símbolos enquanto não possuem imagens específicas.
         g.setColor(new Color(25, 31, 39));
         g.fillRoundRect(x + 5, y + 5, 30, 30, 8, 8);
         g.setColor(new Color(255, 220, 100));

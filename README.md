@@ -37,7 +37,7 @@ As mesmas ações estão disponíveis nos botões abaixo do mapa. A dica consult
 - Os itens aumentam alcance e capacidade de bombas. A saída só permite vencer depois que todos os inimigos forem eliminados, com o jogador vivo.
 - Uma thread gerencia as bombas. O estado compartilhado é coordenado pela `Partida`; os componentes Swing são atualizados na thread de eventos. Pausas não contam no tempo de jogo.
 
-Paredes, chão, caixotes, jogador e inimigos usam as imagens existentes. Bombas (`B`), fogo (`+`), itens (`A`, `M`) e saída (`E`) usam símbolos visíveis quando não há imagem disponível.
+Paredes, chão, caixotes, jogador, inimigos, bombas e fogo usam as imagens do projeto. Os itens (`A`, `M`) e a saída (`E`) usam símbolos visíveis.
 
 ## Salvamento e ranking
 
